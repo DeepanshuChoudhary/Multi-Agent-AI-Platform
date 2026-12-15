@@ -122,6 +122,9 @@ dist
 # Firebase cache directory
 .firebase/
 
+# Firebase service account keys
+serviceAccountKey.json
+
 # TernJS port file
 .tern-port
 
@@ -155,3 +158,24 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# AWS & SSH private keys
+*.pem
+*.key
+*.ppk
+
+# Python (for AI agent services)
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# OS & Editor files
+Thumbs.db
+.DS_Store
+.vscode/
