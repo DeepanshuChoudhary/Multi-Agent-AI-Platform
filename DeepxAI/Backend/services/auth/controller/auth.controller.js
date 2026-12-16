@@ -1,6 +1,7 @@
 import { getAuth } from 'firebase-admin/auth'
 import { app } from '../config/firebase.js'
 import userModel from '../models/user.model.js'
+import redis from '../../../shared/redis/redis.js'
 
 const login = async (req, res) => {
 
@@ -24,6 +25,13 @@ const login = async (req, res) => {
         }
 
         const sessionId = crypto.randomUUID()
+        // console.log("sessionID ############################################################################### : ", sessionId)
+        await redis.set(`session-${sessionId}`, JSON.stringify({
+            userId: user._id,
+            name: user.name,
+            email: user.email,
+            avatar: user.avatar
+        }), "EX", 7*24*60*60)
 
         res.cookie("session", sessionId, {
             httpOnly: true,
@@ -48,4 +56,28 @@ const login = async (req, res) => {
 
 }
 
-export default login
+const logOut = async(req, res) => {
+
+    try{
+
+        const sessionId = req.cookies?.session
+
+        await redis.del(`session-${sessionId}`)
+
+        res.clearCookie("session")
+
+        res.status(200).json({
+            message: "User logout successfully"
+        })
+
+    }
+    catch(error) {
+        console.error("Logout have issue: ", error)
+    }
+
+}
+
+export {
+    login, 
+    logOut
+}
