@@ -9,7 +9,7 @@ const Home = () => {
 
         try {
 
-            const { data } = await api.post("/auth/login", { token })
+            const { data } = await api.post("/api/auth/login", { token })
 
             console.log("data handleLogin: ", data)
 
