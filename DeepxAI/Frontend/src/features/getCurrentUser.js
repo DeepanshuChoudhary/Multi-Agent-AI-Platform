@@ -6,9 +6,12 @@ const getCurrentUser = async() => {
         const { data } = await api.get('/api/me')
         console.log(data);
 
+        return data
+
     }
     catch(err) {
         console.log("Get current user error: ", err)
+        return null
     }
 }
 
