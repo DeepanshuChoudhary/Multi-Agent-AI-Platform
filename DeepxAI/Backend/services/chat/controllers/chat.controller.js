@@ -5,7 +5,7 @@ const createConversation = async(req, res) => {
 
     try{
         const userId = req.headers("x-user-id")
-        console.log("userId %%%%%%%%%%%%%%%%%%%%%%%%%%% ", userId)
+        // console.log("userId %%%%%%%%%%%%%%%%%%%%%%%%%%% ", userId)
 
         const conversation = await conversationModel.create({
             userId: userId
