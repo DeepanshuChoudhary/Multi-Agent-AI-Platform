@@ -20,7 +20,7 @@ workflow.addNode("image", imageAgent)
 
 workflow.addEdge("__start__", "router")
 workflow.addConditionalEdges("router", (state) => {
-    switch (state.agent) {
+    switch (state.agentKey) {
         case "chat":
             return "chat";
         case "search":
@@ -45,3 +45,11 @@ workflow.addConditionalEdges("router", (state) => {
     ppt: "ppt",
     image: "image"
 })
+workflow.addEdge("search", "chat")
+workflow.addEdge("chat", "__end__")
+workflow.addEdge("code", "__end__")
+workflow.addEdge("pdf", "__end__")
+workflow.addEdge("ppt", "__end__")
+workflow.addEdge("image", "__end__")
+
+export const graph = workflow.compile()
