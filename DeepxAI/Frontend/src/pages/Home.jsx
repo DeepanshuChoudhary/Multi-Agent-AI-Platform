@@ -4,6 +4,9 @@ import api from "../../utils/axios"
 import { FcGoogle } from "react-icons/fc";
 import { useDispatch, useSelector } from "react-redux";
 import { setUserData } from "../redux/userSlice";
+import SideBar from "../components/SideBar";
+import ChatArea from "../components/ChatArea";
+import Artifact from "../components/Artifact";
 
 const Home = () => {
 
@@ -35,7 +38,7 @@ const Home = () => {
             const data = await signInWithPopup(auth, googleProvider)
             const token = await data.user.getIdToken()
 
-            console.log("token Frontend App.jsx: ########## ", token)
+            // console.log("token Frontend App.jsx: ########## ", token)
 
             await handleLogin(token)
             console.log(data);
@@ -47,6 +50,10 @@ const Home = () => {
 
     return (
         <div className="h-screen flex bg-[#0d0f14] text-white overflow-hidden">
+
+            <SideBar/>
+            <ChatArea/>
+            <Artifact/>
 
             {!userData &&
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur">
