@@ -15,8 +15,8 @@ const router = async (state) => {
             - Ppt
             - Image
 
+
         Rules: 
-        
 
         Chat: 
             General conversation,
@@ -26,7 +26,7 @@ const router = async (state) => {
 
         Search: 
             Current events,
-            latest informations,
+            latest information,
             news,
             recent developments,
             internet lookup.
@@ -47,8 +47,30 @@ const router = async (state) => {
             or ppt context.
 
         Image: 
-            When user ask/say to generate image.
+            Generate image,
+            create image.
+
+        Return ONLY one word and that is agent name: 
+
+        chat
+        search
+        coding
+        pdf
+        ppt
+        image
+
+
+        User Query:
+            ${state.prompt}
     `
+
+    const response = await llm.invoke(prompt)
+    console.log(response)
+
+    return {
+        ...state,
+        agentKey: response.content.trim().toLowerCase()
+    }
 
 }
 
