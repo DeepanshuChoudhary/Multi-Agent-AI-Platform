@@ -1,13 +1,32 @@
-import React from 'react'
-import { PanelLeftIcon, PenBoxIcon, PenSquareIcon } from "lucide-react"
+import { useEffect, useState } from 'react'
+import { PanelLeftIcon, PenSquareIcon, Plus } from "lucide-react"
+import { setConversations } from '../redux/conversationSlice'
+import { useDispatch } from 'react-redux'
 
 const SideBar = () => {
+
+    const [collapsed, setCollapsed] = useState(false)
+
+    console.log("SideBar.jsx ### collapsed: ",collapsed)
+
+    const dispatch = useDispatch()
+    
+    useEffect(() => {  
+        const getConv = async() => {
+            const data = await setConversations()
+            dispatch(setConversations(data))
+        }
+        getConv()
+    }, [])
 
     return (
         <div className='hidden lg:flex h-full border-1 border-white/[0.06] flex-col overflow-hidden shrink-0 w-[250px]'>
             <div className='flex flex-col h-full'>
+                
                 <div className='flex items-center gap-2.5 px-4 py-4 border-b border-white/[0.06]'>
-                    <div className='hidden lg:flex items-center justify-center w-7 h-7 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-white/[0.05] transition-colors duration-150 bg-transparent border-none cursor-pointer'>
+                    <div 
+                        className='hidden lg:flex items-center justify-center w-7 h-7 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-white/[0.05] transition-colors duration-150 bg-transparent border-none cursor-pointer' 
+                        onClick={()=>setCollapsed((value) => !value)}>
                         <PanelLeftIcon />
                     </div>
                     <span className='text-[16px] font-semibold text-slate-100 tracking-tight flex-1'>
@@ -18,6 +37,18 @@ const SideBar = () => {
                         <PenSquareIcon size={14}/>
                     </button>
                 </div>
+
+                <div className='px-4 pt-4 pb-1'>
+                    <button className='w-full flex items-center justify-center gap-2 text-sm font-medium text-white bg-linear-to-br from-indigo-500 to-violet-700 rounded-xl py-[10px] border-none cursor-pointer hover:opacity-90 transition-opacity duration-150'>
+                        <Plus size={15}/>
+                        New Chat
+                    </button>
+                </div>
+
+                <div >
+
+                </div>
+
             </div>
         </div>
     )

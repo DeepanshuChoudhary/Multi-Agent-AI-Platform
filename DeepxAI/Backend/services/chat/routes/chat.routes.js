@@ -4,7 +4,7 @@ import { createConversation, getConversations, getMessage, saveMessage, updateTi
 const routes = express.Router()
 
 routes.get("/create-conversation", createConversation)
-routes.get("/get-conversation", getConversations)
+routes.get("/get-conversations", getConversations)
 routes.post("/save-message", saveMessage)
 routes.get("/get-message/:conversationId", getMessage)
 routes.post("/update-title", updateTitleConversation)
