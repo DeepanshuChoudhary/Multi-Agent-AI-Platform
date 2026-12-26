@@ -29,7 +29,7 @@ const createConversation = async(req, res) => {
 const getConversations = async(req, res) => {
 
     try{
-        const userId = req.headers("x-user-id")
+        const userId = req.headers["x-user-id"]
         
         const conversations = await conversationModel.find({
             userId: userId
@@ -38,7 +38,7 @@ const getConversations = async(req, res) => {
         })
 
         res.status(200).json({
-            message: "Conversation Get",
+            // message: "Conversation Get",
             conversations
         })
     }

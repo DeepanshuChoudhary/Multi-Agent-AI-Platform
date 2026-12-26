@@ -22,7 +22,7 @@ const Home = () => {
 
             const { data } = await api.post("/api/auth/login", { token })
 
-            dispatch(setUserData(data))
+            dispatch(setUserData(data.user))
 
             console.log("data handleLogin: ", data)
 

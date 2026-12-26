@@ -4,10 +4,10 @@ export const getConversations = async() => {
 
     try{
 
-        const { data } = api.get("/api/chat/get-conversations")
-        console.log(data)
+        const { data } = await api.get("/api/chat/get-conversations")
+        console.log("getConversations: ",data)
 
-        return data
+        return data.conversations
     }
     catch(error) {
         console.error("Get conversation error: ", error)
