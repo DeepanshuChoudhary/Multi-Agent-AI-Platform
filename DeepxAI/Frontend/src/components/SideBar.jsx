@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
-import { CoinsIcon, LogOut, MessageSquare, PanelLeftIcon, PenSquareIcon, Plus, UserIcon } from "lucide-react"
+import { CoinsIcon, LogOut, MessageSquare, PanelLeftIcon, PanelRightIcon, PenSquareIcon, Plus, UserIcon } from "lucide-react"
 import { addConversation, setConversations, setSelectedConversation } from '../redux/conversationSlice.js'
 import { useDispatch, useSelector } from 'react-redux'
 import { getConversations } from '../features/getConversations.js'
 import { createConversation } from '../features/createConversation.js'
+import logOut from '../features/logOut.js'
+import { setUserData } from '../redux/userSlice.js'
 
 const SideBar = () => {
 
@@ -18,16 +20,41 @@ const SideBar = () => {
     const { userData } = useSelector(state => state.user)
 
     useEffect(() => {
+        if (!userData) return
+
         const getConv = async () => {
             const data = await getConversations()
             dispatch(setConversations(data))
         }
         getConv()
-    }, [])
+    }, [userData, dispatch])
 
     const handleCreateConversation = async () => {
         const data = await createConversation()
         dispatch(addConversation(data))
+    }
+
+
+    if (collapsed) {
+        return (
+            <div className='hidden lg:flex flex-col items-center w-[56px] h-screen bg-[#0d0f14] border-r border-white[0.06] py-4 gap-1 shrink-0'>
+
+                <button 
+                    className='flex items-center justify-center w-9 h-9 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-white/[0.05] transition-colors duration-150 bg-transparent border-none cursor-pointer mb-1'
+                    onClick={()=>setCollapsed(false)}
+                >
+                    <PanelRightIcon />
+                </button>
+
+                <button 
+                    className='flex items-center justify-center w-9 h-9 rounded-xl text-slate-500 hover:text-slate-200 hover:bg-white/[0.05] transition-colors duration-150 bg-transparent border-none cursor-pointer'
+                    onClick={handleCreateConversation}
+                >
+                    <Plus />
+                </button>
+
+            </div>
+        )
     }
 
     return (
@@ -137,13 +164,23 @@ const SideBar = () => {
                                 <button className='flex items-center justify-center w-7 h-7 rounded-[7px] border-none bg-transparent text-yellow-600 cursor-pointer hover:bg-white/[0.08] hover:text-slate-400 transition-all duration-150'>
                                     <CoinsIcon size={16} />
                                 </button>
-                                <button className='flex items-center justify-center w-7 h-7 rounded-[7px] border-none bg-transparent text-slate-600 cursor-pointer hover:bg-white/[0.08] hover:text-slate-400 transition-all duration-150'>
+                                <button
+                                    onClick={() => {
+                                        logOut()
+                                        dispatch(setUserData(null))
+                                    }}
+                                    className='flex items-center justify-center w-7 h-7 rounded-[7px] border-none bg-transparent text-slate-600 cursor-pointer hover:bg-white/[0.08] hover:text-slate-400 transition-all duration-150'
+                                >
                                     <LogOut size={16} />
                                 </button>
                             </div>
                         </div>
                         :
-                        <button>Login</button>
+                        <button
+                            className='w-full flex items-center justify-center gap-2 text-sm font-medium text-slate-200 bg-white/[0.05] border border-white/[0.08] rounded-xl py-[11px] cursor-pointer hover:bg-white/[0.08] transition-color duration-150'
+                        >
+                            Login
+                        </button>
                     }
 
                 </div>
@@ -151,6 +188,7 @@ const SideBar = () => {
             </div>
         </div>
     )
+
 }
 
 export default SideBar
