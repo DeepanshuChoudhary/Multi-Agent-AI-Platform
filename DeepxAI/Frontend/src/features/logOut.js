@@ -7,9 +7,12 @@ const logOut = async () => {
         const { data } = await api.get("/api/auth/logout")
 
         console.log(data)
+
+        return true
     }
     catch (error) {
         console.log("Error in logout module: ", error)
+        return false
     }
 
 }

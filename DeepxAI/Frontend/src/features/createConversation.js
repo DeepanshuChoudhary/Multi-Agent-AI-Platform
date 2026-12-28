@@ -10,7 +10,8 @@ export const createConversation = async () => {
     }
     catch (error) {
         console.error("Create conversation error: ", error)
-        return []
+        // return []
+        return null
     }
 
 }
