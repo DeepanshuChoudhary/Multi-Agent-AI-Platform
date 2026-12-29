@@ -11,7 +11,7 @@ const SideBar = () => {
 
     const [collapsed, setCollapsed] = useState(false)
 
-    console.log("SideBar.jsx ### collapsed: ", collapsed)
+    // console.log("SideBar.jsx ### collapsed: ", collapsed)
 
     const dispatch = useDispatch()
 
@@ -61,6 +61,7 @@ const SideBar = () => {
                         const isActive = selectedConversation?._id === conv?._id
                         return (
                             <div
+                                key={conv._id}
                                 onClick={() => dispatch(setSelectedConversation(conv))}
                                 className={`flex items-center justify-center cursor-pointer mb-0.5 aspect-square rounded-[10px] border transition-colors duration-150 ${isActive ? "bg-indigo-500/10 border-indigo-500/[0.18]" : "bg-transparent border-transparent"}`}
                             >
@@ -149,6 +150,7 @@ const SideBar = () => {
                         const isActive = selectedConversation?._id === conv?._id
                         return (
                             <div
+                                key={conv._id}
                                 onClick={() => dispatch(setSelectedConversation(conv))}
                                 className={`flex items-center gap-2.5 cursor-pointer mb-0.5 px-3 py-2.5 rounded-[10px] border transition-colors duration-150 ${isActive ? "bg-indigo-500/10 border-indigo-500/[0.18]" : "bg-transparent border-transparent"}`}
                             >
@@ -205,7 +207,7 @@ const SideBar = () => {
                                 </button>
                                 <button
                                     onClick={async () => {
-                                        const ok = logOut()
+                                        const ok = await logOut()
                                         if(!ok) return
                                         dispatch(setUserData(null))
                                         dispatch(setConversations([]))

@@ -14,7 +14,7 @@ const Home = () => {
 
     const dispatch = useDispatch()
 
-    console.log(userData);
+    // console.log(userData);
 
     const handleLogin = async (token) => {
 
@@ -24,7 +24,7 @@ const Home = () => {
 
             dispatch(setUserData(data.user))
 
-            console.log("data handleLogin: ", data)
+            // console.log("data handleLogin: ", data)
 
         }
         catch (err) {
@@ -41,7 +41,7 @@ const Home = () => {
             // console.log("token Frontend App.jsx: ########## ", token)
 
             await handleLogin(token)
-            console.log(data);
+            // console.log(data);
         }
         catch (error) {
             console.error("User have close the popup without login", error.message)

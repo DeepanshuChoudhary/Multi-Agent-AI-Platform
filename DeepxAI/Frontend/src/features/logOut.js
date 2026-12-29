@@ -1,4 +1,3 @@
-import React from 'react';
 import api from '../../utils/axios';
 
 const logOut = async () => {
@@ -6,7 +5,7 @@ const logOut = async () => {
     try {
         const { data } = await api.get("/api/auth/logout")
 
-        console.log(data)
+        // console.log(data)
 
         return true
     }

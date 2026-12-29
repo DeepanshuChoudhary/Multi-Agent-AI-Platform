@@ -4,7 +4,7 @@ export const createConversation = async () => {
 
     try {
         const { data } = await api.get("/api/chat/create-conversation")
-        console.log("createConversation.js ### data: ", data);
+        // console.log("createConversation.js ### data: ", data);
         
         return data.conversation
     }

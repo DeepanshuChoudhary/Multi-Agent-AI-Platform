@@ -1,10 +1,35 @@
-import React from 'react'
+import { useEffect } from 'react'
+import Nav from './Nav'
+import MessageList from './MessageList'
+import ChatInput from './ChatInput'
+import getMessages from '../features/getMessages'
+import { useDispatch, useSelector } from 'react-redux'
+import { setMessages } from '../redux/messageSlice'
 
 const ChatArea = () => {
 
+    const { selectedConversation } = useSelector(state => state.conversations)
+
+    const dispatch = useDispatch()
+
+    useEffect(() => {
+
+        const getMsg = async() => {
+            if(selectedConversation) {
+                const data = await getMessages(selectedConversation?._id)
+                dispatch(setMessages(data.messages))
+            }
+        }
+        getMsg()
+
+    
+    }, [selectedConversation])
+
     return (
         <div className='flex-1 flex flex-col'>
-            <h1>ChatArea</h1>
+            <Nav />
+            <MessageList />
+            <ChatInput />
         </div>
     )
 }

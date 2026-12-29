@@ -6,7 +6,7 @@ const routes = express.Router()
 routes.get("/create-conversation", createConversation)
 routes.get("/get-conversations", getConversations)
 routes.post("/save-message", saveMessage)
-routes.get("/get-message/:conversationId", getMessage)
+routes.get("/get-messages/:conversationId", getMessage)
 routes.post("/update-title", updateTitleConversation)
 
 export default routes
