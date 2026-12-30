@@ -1,4 +1,5 @@
 import { useSelector } from "react-redux"
+import MessageBubble from "./MessageBubble"
 
 const MessageList = () => {
 
@@ -15,11 +16,22 @@ const MessageList = () => {
                         <p className="text-[15px] font-semibold text-slate-400 tracking-tight">How can I help you?</p>
                         <p className="text-[13px] text-slate-600 max-w-[260px] leading-relaxed">Ask me anything - code, ideas, explanations, or just question.</p>
                     </div>
+                    <div className="flex flex-wrap justify-center gap-2 mt-1">
+                        {["Write a Netflix Clone", "Explain Redis", "Build a Dashboard"].map((s) => (
+                            <button key={s} className="text-[12px] text-slate-400 bg-white/[0.04] border border-white/[0.07] px-3 py-1.5 rounded-lg hover:bg-white/[0.08] hover:text-slate-200 transition-colors duration-150 cursor-pointer">
+                                {s}
+                            </button>
+                        ))}
+                    </div>
                 </div>
             )
                 :
                 <div>
-
+                    {messages?.map((msg, i) => (
+                        <div key={i}>
+                            <MessageBubble role={msg?.role} content={msg?.content} />
+                        </div>
+                    ))}
                 </div>
             }
 
