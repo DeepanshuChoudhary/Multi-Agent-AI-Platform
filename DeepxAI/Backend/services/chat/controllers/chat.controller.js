@@ -97,8 +97,6 @@ const getMessage = async(req, res) => {
     
         const messages = await messageModel.find({
             conversationId: req.params.conversationId
-        }).sort({
-            createdAt: -1
         })
     
         res.status(200).json({

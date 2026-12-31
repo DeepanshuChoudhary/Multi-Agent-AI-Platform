@@ -1,3 +1,4 @@
+import axios from "axios";
 import { graph } from "../graph/graph.js";
 
 const agentController = async (req, res) => {
@@ -18,14 +19,20 @@ const agentController = async (req, res) => {
 
         const response = result.aiResponse
 
+        // save the AI response in same mongodb folder
+        await axios.post(`${process.env.CHAT_SERVICE}/save-message`, {
+            conversationId,
+            role: "assistant",
+            content: response
+        })
+
         res.status(200).json({
-            message: "Backend AI Response",
             response
         })
 
     }
     catch(error) {
-        console.log("Frontend query agent controller have issue: ", error)
+        console.log("Backend query agent controller have issue: ", error)
         res.status(500).json({
             error
         })

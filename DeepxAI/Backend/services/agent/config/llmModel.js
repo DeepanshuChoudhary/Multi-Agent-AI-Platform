@@ -4,7 +4,7 @@ import { ChatGoogle } from "@langchain/google";
 const groqLLM = new ChatGroq({
     model: "openai/gpt-oss-120b",
     temperature: 0.5,
-    maxTokens: 100,
+    maxTokens: 1024,
     maxRetries: 2
 })
 

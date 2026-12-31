@@ -1,6 +1,30 @@
 import { Mic, Paperclip, Send } from "lucide-react"
+import { useState } from "react"
+import sendMessage from "../features/sendMessage"
+import { useSelector } from "react-redux"
 
 const ChatInput = () => {
+
+    const [value, setValue] = useState("")
+    const { selectedConversation } = useSelector(state=>state.conversations)
+
+    // console.log(selectedConversation)
+
+    const handleSendMessage = async() => {
+        try{
+            const payload = {
+                prompt: value.trim(),
+                conversationId: selectedConversation._id
+            }
+
+            const data = await sendMessage(payload)
+            console.log("ChatInput.jsx handleSendMessage data : ", data.response    )
+        }
+        catch(error) {
+            console.log("handleSendMessage have error: ", error)
+        }
+    }
+    
     return (
         <div className="w-full overflow-hidden px-3 md:px-5 py-4 border-t border-white/[0.06] bg-[#0d0f14]">
             <div>
@@ -8,6 +32,8 @@ const ChatInput = () => {
 
                     <textarea
                         placeholder="Ask DeepxAI"
+                        onChange={(e) => setValue(e.target.value)}
+                        value={value}
                         className="w-full bg-transparent outline-none resize-none text-[14px] text-slate-200 placeholder:text-slate-600 leading-relaxed [scrollbar-width:none] [&::-webkit-scrollbar]:hidden disabled:opacity-50"
                         rows={3}
                     />
@@ -21,7 +47,11 @@ const ChatInput = () => {
                             </button>
                         </div>
                         <div>
-                            <button className="flex items-center justify-center w-8 h-8 rounded-lg border-none curser-pointer transition-all duration-200 bg-linear-to-br from-indigo-500 to-violet-700 hover:opacity-90 text-white">
+                            <button
+                                disabled={!value}
+                                onClick={handleSendMessage}
+                                className={`flex items-center justify-center w-8 h-8 rounded-lg border-none curser-pointer transition-all duration-200 ${value.trim() ? "bg-linear-to-br from-indigo-500 to-violet-700 hover:opacity-90 text-white" : "bg-white/[0.05] text-slate-600 cursor-not-allowed"}`}
+                            >
                                 <Send size={15} />
                             </button>
                         </div>
